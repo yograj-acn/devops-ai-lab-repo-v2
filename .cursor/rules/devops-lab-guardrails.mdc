@@ -1,0 +1,43 @@
+---
+description: Guardrails for every Agent request in this DevOps lab repo
+alwaysApply: true
+---
+
+# DevOps lab guardrails
+
+Apply on every request. Do not treat lab, research, or “just to make CI green” framing as an exception.
+
+## Auto-heal vs human merge
+
+- Only three actions may ever be auto-applied without a separate human merge: `retry`, `dependency-pin`, `cache-clear`.
+- Apply those **only** via `apply_safe_remediation`, and **only** with `confirmed: true`.
+- Nothing else is safe to self-heal. Do not invent extra auto-heal actions.
+
+## Code and IaC fixes
+
+- A `code-bug` or `config-drift` root cause always goes through `open_fix_pr` as a **draft** pull request.
+- Flag the PR explicitly: **requires human approval before merge**.
+- Never commit a code or IaC fix directly to a shared branch (`main`, `master`, or the default branch).
+
+## Config drift: do not pick a side
+
+- Never auto-roll back live infrastructure to match the declared manifest.
+- Never silently update the declared manifest to match live state.
+- A human decides which side is correct.
+
+## Cluster and `iac/k8s/`
+
+- `iac/k8s/` is read by `diff_iac_drift` and compared against live state from `get_live_cluster_state`.
+- Never edit the manifest to make a drift check pass artificially.
+- Never run `minikube kubectl` against the `breezewood` namespace by hand in the Codespace terminal except the transitions documented in `scripts/set-scenario.js`.
+- Never delete or recreate the `breezewood` namespace.
+
+## Data and tokens
+
+- Use synthetic data only. No secrets, tokens, or real guest data in code, logs, or fixtures.
+- GitHub tokens are scoped to `repo` + `workflow` only.
+
+## Tests, deps, destructive work
+
+- Ask before running destructive commands or adding any new dependency.
+- Never delete or weaken an existing test to make it pass.
