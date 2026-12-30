@@ -1,0 +1,3 @@
+langchain[mcp]
+langchain-xai
+python-dotenv

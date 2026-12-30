@@ -35,7 +35,7 @@ if (mode === 'file') {
   console.log('Cluster source set to "file" -- reading live-state/snapshot.json instead of a real cluster.');
   console.log('Use node scripts/set-scenario.js <name> as usual; config-drift will swap the fixture for you.');
 } else {
-  const bridgeUrl = bridgeUrlArg || 'http://localhost:7070';
+  const bridgeUrl = bridgeUrlArg || 'https://bookish-train-wr5495x4qvp6c99pj-7070.app.github.dev';
   fs.writeFileSync(SOURCE_PATH, JSON.stringify({ source: 'codespace', bridgeUrl }, null, 2) + '\n');
   console.log(`Cluster source set to "codespace" -- fetching ${bridgeUrl}/live-cluster-state.`);
   console.log('Make sure cluster-bridge.js is running inside your Codespace and `gh codespace ports forward` is active.');

@@ -1,3 +1,7 @@
 {
-  "mcpServers": {}
+  "mcpServers": {
+    "pipeline-insights": {
+      "url": "http://localhost:8090/mcp"
+    }
+  }
 }
